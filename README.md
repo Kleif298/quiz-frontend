@@ -2,6 +2,49 @@
 
 This template should help get you started developing with Svelte in Vite.
 
+## Environment variables
+
+Vite loads env files automatically. Copy `.env.example` to `.env.local` and edit the values for your machine.
+
+Example:
+
+```bash
+cp .env.example .env.local
+```
+
+Use client-safe variables with the `VITE_` prefix, for example `VITE_API_URL`.
+
+## GitFlow
+
+Use these branch types:
+
+- `main` for stable releases
+- `develop` for integration work
+- `feature/*` for new features
+- `release/*` for release prep
+- `hotfix/*` for urgent fixes on `main`
+
+Typical flow:
+
+1. Create a `feature/*` branch from `develop`.
+2. Merge finished features back into `develop`.
+3. Cut a `release/*` branch when `develop` is ready.
+4. Merge the release into both `main` and `develop`.
+5. Use `hotfix/*` only for production fixes on `main`.
+
+## Render pipeline
+
+This project is set up as a Render static site in [render.yaml](render.yaml).
+
+How it works:
+
+1. Render pulls the repo from your Git provider.
+2. It runs `npm ci && npm run build`.
+3. It publishes the `dist` folder.
+4. The rewrite route sends SPA requests to `index.html`.
+
+Set any Vite build-time env vars in Render as `VITE_*` variables, or define them in the Blueprint if they are not secrets.
+
 ## Recommended IDE Setup
 
 [VS Code](https://code.visualstudio.com/) + [Svelte](https://marketplace.visualstudio.com/items?itemName=svelte.svelte-vscode).
